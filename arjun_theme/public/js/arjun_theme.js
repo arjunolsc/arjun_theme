@@ -1706,3 +1706,14 @@
     });
 
 })();
+
+// Header buttons can wrap to a second line (see arjun_theme.css): give the sticky
+// form tabs the header's real height so they don't slide underneath it.
+(() => {
+    const observer = new ResizeObserver((entries) => entries.forEach(({ target }) => {
+        if (target.offsetHeight) {
+            target.parentElement.style.setProperty('--page-head-height', target.offsetHeight + 'px');
+        }
+    }));
+    $(document).on('page-change', () => document.querySelectorAll('.page-head').forEach((el) => observer.observe(el)));
+})();

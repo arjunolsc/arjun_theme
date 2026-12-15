@@ -1539,6 +1539,42 @@ span.sidebar-item-label {
     margin: 0 !important;
 }
 
+/* --- HEADER BUTTONS ON THE TITLE LINE --- */
+/* Frappe gives the title a fixed third of the header and 60px of height, so
+   many buttons dropped below the title, on top of the form tabs. Size the
+   title to its text so the buttons share its line; the ones that do not fit
+   start a second line from the left. arjun_theme.js keeps --page-head-height
+   in step for the sticky tabs below. */
+@media (min-width: 992px) {
+    .page-head .page-head-content {
+        height: auto;
+        min-height: 60px;
+        flex-wrap: nowrap;
+        align-items: flex-start !important;
+    }
+
+    .page-head .page-title {
+        flex: 0 1 auto;
+        width: auto;
+        max-width: 35%;
+        margin-top: 2px;
+    }
+
+    .page-head .page-actions {
+        flex: 1 1 0;
+        min-width: 0;
+        align-items: flex-start;
+    }
+
+    .page-head .page-actions .custom-actions {
+        flex: 0 1 auto;
+        min-width: 0;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        row-gap: 6px;
+    }
+}
+
 /* --- FIX FRAPPE HEADER BUTTON SIZES --- */
 /* Ensure text buttons and icon buttons in the header have the exact same height */
 .page-head .btn-sm,
